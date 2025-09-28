@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front End User Website</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #35424a;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+      
+        .container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        footer {
+            background-color: #35424a;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        
+        .login_options {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #user_login {
+            text-align: center;
+        }
+
+        #admin_login {
+            text-align: center;
+        }
+
+        .buttons {
+            margin: 20px 0;
+            size-adjust: 200%;
+        }
+
+        button {
+            background-color: #35424a;
+            color: white;
+            border: none;
+            padding: 40px 60px;
+            margin: 250px 50px;
+            cursor: pointer;
+            font-size: 32px;
+        }
+
+        .home_icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #222b31;
+            padding: 10px;
+            border-radius: 70px;
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            margin: 40px 0 80px 0;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+
+        .calendar-nav-btn {
+            background-color: #35424a;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .calendar-nav-btn:hover {
+            background-color: #222b31;
+        }
+
+        .month-year {
+            font-size: 24px;
+            font-weight: bold;
+            color: #35424a;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        .calendar-table th {
+            background-color: #35424a;
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+
+        .calendar-table td {
+            border: 1px solid #ddd;
+            padding: 0;
+            height: 100px;
+            vertical-align: top;
+            position: relative;
+            background-color: white;
+        }
+
+        .calendar-table td:hover {
+            background-color: #f8f9fa;
+        }
+
+        .date-number {
+            font-weight: bold;
+            color: #35424a;
+            padding: 8px;
+            display: block;
+        }
+
+        .other-month {
+            color: #ccc;
+        }
+
+        .today {
+            background-color: #e8f4f8 !important;
+            border: 2px solid #35424a;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Admin Login</h1>
+        
+        <div class="home_icon">
+            <a href="secret_schedule.html" style="color: white; text-decoration: none; font-size: 24px;">&#8962; Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button class="calendar-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+                <div class="month-year" id="monthYear">September 2025</div>
+                <button class="calendar-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+            </div>
+            
+            <table class="calendar-table" id="calendarTable">
+                <thead>
+                    <tr>
+                        <th>Sunday</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                        <th>Saturday</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarBody">
+                    <!-- Calendar days will be generated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Front End User Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+
+        function generateCalendar(month, year) {
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const today = new Date();
+            const isCurrentMonth = (month === today.getMonth() && year === today.getFullYear());
+            const todayDate = today.getDate();
+
+            let html = '';
+            let date = 1;
+            let nextMonthDate = 1;
+
+            // Generate 6 weeks (42 days)
+            for (let i = 0; i < 6; i++) {
+                html += '<tr>';
+                
+                for (let j = 0; j < 7; j++) {
+                    if (i === 0 && j < firstDay) {
+                        // Previous month's days
+                        const prevDate = daysInPrevMonth - firstDay + j + 1;
+                        html += `<td><span class="date-number other-month">${prevDate}</span></td>`;
+                    } else if (date > daysInMonth) {
+                        // Next month's days
+                        html += `<td><span class="date-number other-month">${nextMonthDate}</span></td>`;
+                        nextMonthDate++;
+                    } else {
+                        // Current month's days
+                        const isToday = (isCurrentMonth && date === todayDate) ? 'today' : '';
+                        html += `<td class="${isToday}">
+                            <span class="date-number">${date}</span>
+                        </td>`;
+                        date++;
+                    }
+                }
+                html += '</tr>';
+                
+                // Stop if we've filled all days of current month and some of next
+                if (date > daysInMonth && nextMonthDate > 7) break;
+            }
+
+            document.getElementById('calendarBody').innerHTML = html;
+            document.getElementById('monthYear').textContent = `${months[month]} ${year}`;
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        // Initialize calendar
+        generateCalendar(currentMonth, currentYear);
+
+
+    </script>
+</body>
+</html>

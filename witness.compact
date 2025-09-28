@@ -1,0 +1,21 @@
+pragma language_version >= 0.16 && <= 0.17;
+
+import CompactStandardLibrary;
+
+witness getStartDateTime(): Tupele5<Uint<16>, Uint<8>, Uint<8>, Uint<8>, Uint<8>>
+
+witness getEndDateTime(): Tupele5<Uint<16>, Uint<8>, Uint<8>, Uint<8>, Uint<8>>
+
+witness getStartDateTime(): Tupele5<Uint<16>, Uint<8>, Uint<8>, Uint<8>, Uint<8>>
+
+witness getEndDateTime(): Tupele5<Uint<16>, Uint<8>, Uint<8>, Uint<8>, Uint<8>>
+
+witness getImportance():  Unit<8>
+
+export const getStartDateTime = {
+  getDateTime: () => [year.variable, month.varaible, day.varaiable, hour.variable, minute.variable]
+};
+
+export const witness = {
+    getDB_info [employee_teir.variable, len_of_empoymet.variable, ST.varaible]
+};

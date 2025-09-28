@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule your secret meeting</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #35424a;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            margin-bottom: 80px;
+        }
+        footer {
+            background-color: #35424a;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        .scheduler {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            color: #35424a;
+        }
+        input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #35424a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 4px;
+            width: 100%;
+        }
+        input[type="submit"]:hover {
+            background-color: #2c3640;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e8;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Schedule your secret meeting</h1>
+    </header>
+
+    <div class="scheduler">
+        <div class="container">
+            <h2>Welcome to the Secret Meeting Scheduler</h2>
+            <p>Use the form below to schedule your secret meeting.</p>
+            <form id="meetingForm">
+                <label for="meeting_date">Date:</label><br>
+                <input type="date" id="meeting_date" name="meeting_date" required><br>
+                
+                <label for="meeting_time">Start Time:</label><br>
+                <input type="time" id="meeting_time" name="start_time" required><br>
+                
+                <label for="end_time">End Time:</label><br>
+                <input type="time" id="end_time" name="end_time" required><br>
+                
+                <input type="submit" value="Schedule Meeting">
+            </form>
+            
+            <div id="result" class="result">
+                <h3>Meeting Scheduled Successfully!</h3>
+                <div id="meetingDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Front End User Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Unified getFormValues function
+        function getFormValues() {
+            const meetingDate = document.getElementById('meeting_date').value;
+            const startTime = document.getElementById('meeting_time').value;
+            const endTime = document.getElementById('end_time').value;
+            
+            // Parse the date into year, month, day
+            const dateParts = meetingDate.split('-');
+            const meetingYear = parseInt(dateParts[0]) || NaN;
+            const meetingMonth = parseInt(dateParts[1]) || NaN;
+            const meetingDay = parseInt(dateParts[2]) || NaN;
+            
+            // Parse start time into hour and minute
+            const startParts = startTime.split(':');
+            const startHour = parseInt(startParts[0]) || NaN;
+            const startMinute = parseInt(startParts[1]) || NaN;
+            
+            // Parse end time into hour and minute
+            const endParts = endTime.split(':');
+            const endHour = parseInt(endParts[0]) || NaN;
+            const endMinute = parseInt(endParts[1]) || NaN;
+            
+            return {
+                // Original values
+                date: meetingDate,
+                start: startTime,
+                end: endTime,
+                
+                // Broken down date components
+                meetingYear: meetingYear,
+                meetingMonth: meetingMonth,
+                meetingDay: meetingDay,
+                
+                // Broken down start time components
+                startHour: startHour,
+                startMinute: startMinute,
+                
+                // Broken down end time components
+                endHour: endHour,
+                endMinute: endMinute
+            };
+        }
+
+        // Witnesses object with your required methods
+        const witnesses = {
+            getDateTime: () => {
+                const { meetingYear, meetingMonth, meetingDay } = getFormValues();
+                const out = [meetingYear, meetingMonth, meetingDay];
+                console.log("[MIDNIGHT CALL] getDateTime ->", out);
+                return out;
+            },
+            getStartDateTime: () => {
+                const { startHour, startMinute } = getFormValues();
+                const out = [startHour, startMinute];
+                console.log("[MIDNIGHT CALL] getStartDateTime ->", out);
+                return out;
+            },
+            getEndDateTime: () => {
+                const { endHour, endMinute } = getFormValues();
+                const out = [endHour, endMinute];
+                console.log("[MIDNIGHT CALL] getEndDateTime ->", out);
+                return out;
+            }
+        };
+
+        // Handle form submission
+        document.getElementById('meetingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = getFormValues();
+            console.log("Form data:", data);
+
+            // Test witness functions
+            console.log("Witness: Date", witnesses.getDateTime());
+            console.log("Witness: Start", witnesses.getStartDateTime());
+            console.log("Witness: End", witnesses.getEndDateTime());
+            
+            // Display results
+            const resultDiv = document.getElementById('result');
+            const detailsDiv = document.getElementById('meetingDetails');
+            
+            detailsDiv.innerHTML = `
+                <p><strong>Date:</strong> ${data.meetingYear}/${data.meetingMonth}/${data.meetingDay}</p>
+                <p><strong>Start Time:</strong> ${data.startHour}:${data.startMinute.toString().padStart(2, '0')}</p>
+                <p><strong>End Time:</strong> ${data.endHour}:${data.endMinute.toString().padStart(2, '0')}</p>
+            `;
+            
+            resultDiv.style.display = 'block';
+            
+            // Also show alert as in original
+            alert("Meeting scheduled for " + data.meetingYear + "/" + data.meetingMonth + "/" + data.meetingDay + 
+                  " from " + data.startHour + ":" + data.startMinute.toString().padStart(2, '0') + 
+                  " to " + data.endHour + ":" + data.endMinute.toString().padStart(2, '0'));
+        });
+    </script>
+</body>
+</html>
